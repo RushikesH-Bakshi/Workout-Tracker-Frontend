@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import { login } from '../lib/api';
+import { API_BASE_URL, login } from '../lib/api';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -12,7 +12,7 @@ export default function LoginPage() {
       event.preventDefault();
       try {
         await login(form);
-        router.push('/api/profile');
+        router.push(`${API_BASE_URL}/api/profile`);
       } catch (err) {
         setError(err.message);
       }
