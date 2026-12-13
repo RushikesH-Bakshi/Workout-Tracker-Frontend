@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { API_BASE_URL } from '../lib/api';
 
 export default function Home() {
   return (
@@ -10,16 +11,16 @@ export default function Home() {
             Track your push-ups, manage workouts, and review progress with a clean React-based frontend.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '24px' }}>
-            <Link href="/api/signup">
-              <a className="button">Get Started</a>
+            <Link href="/signup" className="button">
+              Get Started
             </Link>
-            <Link href="/api/workouts">
-              <a className="button secondary">Browse Workouts</a>
-            </Link>
+            <a href={`${API_BASE_URL}/api/getWorkouts`} className="button secondary">
+              Browse Workouts
+            </a>
           </div>
         </div>
 
-        <img src="/images/pushup.png" alt="Workout" />
+        <img src="/static/images/pushup.png" alt="Workout" />
       </div>
     </section>
   );

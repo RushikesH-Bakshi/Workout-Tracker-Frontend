@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { getProfile, logout } from '../lib/api';
+import { API_BASE_URL, getProfile, logout } from '../lib/api';
 import { useRouter } from 'next/router';
 
 export default function Navbar() {
@@ -30,32 +30,28 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <Link href="/">
-        <a className="logo">Workout Logger</a>
+      <Link href="/" className="logo">
+        Workout Logger
       </Link>
       <div className="nav-links">
-        <Link href="/api/getWorkouts">
-          <a>All Workouts</a>
-        </Link>
-        <Link href="/api/profile">
-          <a>Account</a>
-        </Link>
+        <a href={`${API_BASE_URL}/api/getWorkouts`}>All Workouts</a>
+        <a href={`${API_BASE_URL}/api/profile`}>Account</a>
         {user ? (
           <>
-            <Link href="/api/newWorkout">
-              <a className="button secondary">Add Workout</a>
-            </Link>
+            <a href={`${API_BASE_URL}/api/newWorkout`} className="button secondary">
+              Add Workout
+            </a>
             <button className="button" type="button" onClick={handleLogout}>
               Log Out
             </button>
           </>
         ) : (
           <>
-            <Link href="/api/signin">
-              <a className="button secondary">Sign In</a>
+            <Link href="/signup" className="button secondary">
+              Sign In
             </Link>
-            <Link href="/api/login">
-              <a className="button">Login</a>
+            <Link href="/login" className="button">
+              Login
             </Link>
           </>
         )}
