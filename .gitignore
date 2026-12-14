@@ -58,3 +58,5 @@ venv/
 *.sqlite
 *.sqlite3
 *.db
+
+nohup.out
