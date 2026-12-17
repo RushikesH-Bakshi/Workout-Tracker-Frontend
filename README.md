@@ -2,6 +2,8 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Use Node.js 22 (Next.js 16 requires Node.js 20.9 or newer).
+
 First, run the development server:
 
 ```bash
@@ -38,3 +40,12 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Backend connection
 
 The frontend runs on port `7010` and calls the Flask backend directly on port `7020`. Set `NEXT_PUBLIC_API_URL` to override the backend URL. The backend must allow credentialed CORS requests from `http://localhost:7010`.
+
+The workout screens use frontend routes (`/workouts`, `/workouts/new`, and `/workouts/<id>`) and call the JSON API:
+
+- `GET /api/workouts?page=1` lists the signed-in user's workouts.
+- `POST /api/workouts` creates a workout with a JSON body containing `count` and optional `comment`.
+- `GET`, `PUT`, and `DELETE /api/workouts/<id>` read, update, and delete one of the signed-in user's workouts.
+- `GET /api/plotGraph` returns a PNG graph of the signed-in user's workout counts over time.
+
+API calls include credentials so Flask's session cookie is sent with each request.

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { API_BASE_URL, getProfile, logout } from '../lib/api';
+import { getProfile, logout } from '../lib/api';
 import { useRouter } from 'next/router';
 
 export default function Navbar() {
@@ -21,7 +21,7 @@ export default function Navbar() {
     return () => {
       canceled = true;
     };
-  }, []);
+  }, [router.pathname]);
 
   const handleLogout = async () => {
     await logout();
@@ -34,13 +34,13 @@ export default function Navbar() {
         Workout Logger
       </Link>
       <div className="nav-links">
-        <a href={`${API_BASE_URL}/api/getWorkouts`}>All Workouts</a>
-        <a href={`${API_BASE_URL}/api/profile`}>Account</a>
+        <Link href="/workouts">All Workouts</Link>
         {user ? (
           <>
-            <a href={`${API_BASE_URL}/api/newWorkout`} className="button secondary">
+            <Link href="/workouts/new" className="button secondary">
               Add Workout
-            </a>
+            </Link>
+            <Link href="/profile">Account</Link>
             <button className="button" type="button" onClick={handleLogout}>
               Log Out
             </button>

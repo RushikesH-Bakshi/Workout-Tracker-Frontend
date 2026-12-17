@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { API_BASE_URL } from '../lib/api';
+import Image from 'next/image';
 
 export default function Home() {
   return (
@@ -14,13 +14,18 @@ export default function Home() {
             <Link href="/signup" className="button">
               Get Started
             </Link>
-            <a href={`${API_BASE_URL}/api/getWorkouts`} className="button secondary">
+            <Link href="/workouts" className="button secondary">
               Browse Workouts
-            </a>
+            </Link>
           </div>
         </div>
 
-        <img src="/static/images/pushup.png" alt="Workout" />
+        <Image
+          src="/static/images/pushup.png"
+          alt="Workout"
+          width={1280}
+          height={720}
+        />
       </div>
     </section>
   );

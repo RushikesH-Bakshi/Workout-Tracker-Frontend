@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router';
 import { useState } from 'react';
-import { API_BASE_URL, login } from '../lib/api';
+import { login } from '../lib/api';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -11,7 +11,7 @@ export default function LoginPage() {
     event.preventDefault();
     try {
       await login(form);
-      router.push(`${API_BASE_URL}/api/profile`);
+      router.push('/profile');
     } catch (err) {
       setError(err.message);
     }
@@ -43,7 +43,7 @@ export default function LoginPage() {
           />
         </div>
         <div className="input-group">
-          <label>
+          <label className="checkbox-label">
             <input
               type="checkbox"
               checked={form.remember}
